@@ -5,6 +5,14 @@ Second attempt at a UCI Chess Engine
 
 - [x] Set up CMake
 
+### Rendering
+- [x] Set up Raylib window
+- [x] Draw checkerboard
+- [ ] Sprite rendering
+- [x] Set up piece rendering
+- [ ] Making moves with mouse
+- [ ] UI polish
+
 ### Board Representation
 - [x] Set up Board class
 - [x] Set up bitboards
