@@ -12,6 +12,7 @@ public:
     void reset();
     void makeMove(Move);
     void print(PieceType);
+    Bitboard getBitboard(PieceType) const;
 
 private:
     Bitboard bitboards[12];

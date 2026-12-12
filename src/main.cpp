@@ -1,7 +1,8 @@
 #include <iostream>
 #include "raylib.h"
 #include "uci/uci.h"
-#include "render/render.h"
+#include "engine/board_representation/board.h"
+#include "renderer/renderer.h"
 
 
 int main(int argc, char* argv[]) {
@@ -16,7 +17,10 @@ int main(int argc, char* argv[]) {
         }
     }
 
-    Render::Window();
+    Board board;
+    Renderer renderer(board);
+
+    renderer.Window();
 
     return 0;
 }

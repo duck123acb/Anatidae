@@ -2,10 +2,8 @@
 #include "piecetype.h"
 #include <iostream>
 
-using Bitboard = unsigned long long;
-
 Board::Board() {
-    Board::reset();
+    reset();
 }
 
 void Board::reset() {
@@ -43,4 +41,8 @@ void Board::makeMove(Move move) {
 
 void Board::print(PieceType pieceType) {
 
+}
+
+Bitboard Board::getBitboard(PieceType pieceType) const {
+    return bitboards[pieceType];
 }
