@@ -13,6 +13,7 @@ find_package(raylib CONFIG REQUIRED)
 add_executable(Anatidae
     src/main.cpp
     src/engine/board.cpp
+    src/render/render.cpp
     src/uci/uci.cpp
 )
 

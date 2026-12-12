@@ -1,6 +1,7 @@
 #include <iostream>
-#include "uci/uci.h"
 #include "raylib.h"
+#include "uci/uci.h"
+#include "render/render.h"
 
 
 int main(int argc, char* argv[]) {
@@ -15,7 +16,7 @@ int main(int argc, char* argv[]) {
         }
     }
 
-    //start raylib
+    Render::Window();
 
     return 0;
 }

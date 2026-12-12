@@ -2,9 +2,6 @@
 #include <iostream>
 #include <string>
 
-constexpr const char* ENGINE_NAME = "Anatidae";
-constexpr const char* ENGINE_AUTHOR = "duck123acb";
-
 void UCI::loop() {
     std::string input;
 
