@@ -1,6 +1,7 @@
 #include "board.h"
 #include "piecetype.h"
 #include <iostream>
+#include <bit>
 
 Board::Board() {
     reset();
@@ -40,7 +41,15 @@ void Board::makeMove(Move move) {
 }
 
 void Board::print(PieceType pieceType) {
+    Bitboard bitboard = bitboards[pieceType];
 
+    while (bitboard) {
+        int square = std::countr_zero(bitboard);
+
+        std::cout << square << '\n';
+
+        bitboard &= bitboard - 1; // remove the processed bit
+    }
 }
 
 Bitboard Board::getBitboard(PieceType pieceType) const {

@@ -28,9 +28,7 @@ void Renderer::DrawBoard() {
     // draw pieces
     for (int piece = 0; piece < 12; piece++) {
 
-        Bitboard bitboard = board.getBitboard(
-            static_cast<PieceType>(piece)
-        );
+        Bitboard bitboard = board.getBitboard(static_cast<PieceType>(piece));
 
         while (bitboard) {
             int square = __builtin_ctzll(bitboard); // get the index of the least significant set bit
