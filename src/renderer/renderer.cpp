@@ -1,11 +1,11 @@
 #include "renderer.h"
+#include "raylib.h"
 
 Renderer::Renderer(const Board& board) : board(board) {}
 
+Texture2D Renderer::spriteSheet;
 
 void Renderer::DrawBoard() {
-
-    // draw squares
     for (int row = 0; row < 8; row++) {
         for (int col = 0; col < 8; col++) {
 
@@ -24,8 +24,9 @@ void Renderer::DrawBoard() {
             );
         }
     }
+}
 
-    // draw pieces
+void Renderer::DrawPieces() {
     for (int piece = 0; piece < 12; piece++) {
 
         Bitboard bitboard = board.getBitboard(static_cast<PieceType>(piece));
@@ -35,11 +36,15 @@ void Renderer::DrawBoard() {
 
             int row = square / 8;
             int col = square % 8;
+            float x = col * SQUARE_SIZE;
+            float y = row * SQUARE_SIZE;
+            Rectangle destRec = { x, y, (float)SQUARE_SIZE, (float)SQUARE_SIZE };
 
-            int x = col * SQUARE_SIZE;
-            int y = row * SQUARE_SIZE;
+            int spriteColumn = piece % 5;
+            int spriteRow = piece / 5;
+            Rectangle spriteSourceRec { defaultSourceRec.x + defaultSourceRec.width * spriteColumn, defaultSourceRec.height * row, defaultSourceRec.width, defaultSourceRec.height }; // if piece is higher than 4, it is black (need to shift down 1 and adjust the x)
 
-            // TODO: draw the appropriate piece sprite
+            DrawTexturePro(spriteSheet, defaultSourceRec, destRec, {0, 0}, 0.0f, WHITE);
 
             bitboard &= bitboard - 1; // remove the processed bit
         }
@@ -54,6 +59,8 @@ void Renderer::Window() {
         "Anatidae - Chess Engine"
     );
 
+    spriteSheet = LoadTexture("assets/3840px-Chess_Pieces_Sprite.svg.png");
+
     SetTargetFPS(60);
 
     while (!WindowShouldClose()) {
@@ -63,9 +70,12 @@ void Renderer::Window() {
         ClearBackground({35, 35, 35, 255});
 
         DrawBoard();
+        DrawPieces();
 
         EndDrawing();
     }
+    
+    UnloadTexture(spriteSheet);
 
     CloseWindow();
 }

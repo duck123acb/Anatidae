@@ -3,7 +3,6 @@
 
 #include "raylib.h"
 #include "engine/board_representation/board.h"
-#include <string>
 
 const int BOARD_SIZE = 800;
 const int SQUARE_SIZE = BOARD_SIZE / 8;
@@ -15,6 +14,10 @@ const int SQUARE_SIZE = BOARD_SIZE / 8;
 
 const Color LIGHT_SQUARE = {240, 217, 181, 255};
 const Color DARK_SQUARE  = {181, 136, 99, 255};
+
+// spritesheet is 3840x1280
+// 3840/6, 1280/2
+const Rectangle defaultSourceRec { 0.0f, 0.0f, 640.0f, 640.0f};
     
 class Renderer {
 public:
@@ -23,6 +26,8 @@ public:
     void Window();
     
 private:
+    static Texture2D spriteSheet;
     void DrawBoard();
+    void DrawPieces();
     const Board& board;
 };
