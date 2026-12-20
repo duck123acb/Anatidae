@@ -46,7 +46,7 @@ void Renderer::DrawPieces() {
             int spriteRow = piece / 6;
             Rectangle spriteSourceRec = { defaultSourceRec.width * spriteColumn, defaultSourceRec.height * spriteRow, defaultSourceRec.width, defaultSourceRec.height };
 
-            DrawTexturePro(spriteSheet, spriteSourceRec, destRec, {0, 0}, 0.0f, WHITE);
+            DrawTexturePro(spriteSheet, spriteSourceRec, destRec, { 0, 0 }, 0.0f, WHITE);
 
             bitboard &= bitboard - 1; // remove the processed bit
         }
@@ -62,6 +62,7 @@ void Renderer::Window() {
     );
 
     spriteSheet = LoadTexture("assets/3840px-Chess_Pieces_Sprite.svg.png");
+    GenTextureMipmaps(&spriteSheet);
     SetTextureFilter(spriteSheet, TEXTURE_FILTER_BILINEAR);
 
     SetTargetFPS(60);

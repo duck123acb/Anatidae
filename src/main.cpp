@@ -21,8 +21,6 @@ int main(int argc, char* argv[]) {
     Board board;
     Renderer renderer(board);
 
-    board.print(WHITE_PAWN);
-
     renderer.Window();
 
     return 0;
