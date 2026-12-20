@@ -1,4 +1,5 @@
 #include <iostream>
+#include "engine/board_representation/piecetype.h"
 #include "raylib.h"
 #include "uci/uci.h"
 #include "engine/board_representation/board.h"
@@ -19,6 +20,8 @@ int main(int argc, char* argv[]) {
 
     Board board;
     Renderer renderer(board);
+
+    board.print(WHITE_PAWN);
 
     renderer.Window();
 

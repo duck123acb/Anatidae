@@ -1,3 +1,4 @@
+#include <string>
 #include "renderer.h"
 #include "raylib.h"
 
@@ -12,16 +13,17 @@ void Renderer::DrawBoard() {
             int x = col * SQUARE_SIZE;
             int y = row * SQUARE_SIZE;
 
-            Color squareColor =
-                (row + col) % 2 == 0
-                ? LIGHT_SQUARE
-                : DARK_SQUARE;
+            std::string sq_str;
+            sq_str += files[col];
+            sq_str += std::to_string(8 - row);
+            const char* square = sq_str.c_str();
 
-            DrawRectangle(
-                x, y,
-                SQUARE_SIZE, SQUARE_SIZE,
-                squareColor
-            );
+            bool isLightSquare = (row + col) % 2 == 0;
+            Color squareColor = isLightSquare ? LIGHT_SQUARE : DARK_SQUARE;
+            Color textColor = isLightSquare ? DARK_SQUARE : LIGHT_SQUARE;
+
+            DrawRectangle(x, y, SQUARE_SIZE, SQUARE_SIZE, squareColor);
+            DrawText(square, x + 5, y + 5, 16, textColor);
         }
     }
 }
@@ -34,17 +36,17 @@ void Renderer::DrawPieces() {
         while (bitboard) {
             int square = __builtin_ctzll(bitboard); // get the index of the least significant set bit
 
-            int row = square / 8;
+            int row = 7 - (square / 8);
             int col = square % 8;
             float x = col * SQUARE_SIZE;
             float y = row * SQUARE_SIZE;
             Rectangle destRec = { x, y, (float)SQUARE_SIZE, (float)SQUARE_SIZE };
 
-            int spriteColumn = piece % 5;
-            int spriteRow = piece / 5;
-            Rectangle spriteSourceRec { defaultSourceRec.x + defaultSourceRec.width * spriteColumn, defaultSourceRec.height * row, defaultSourceRec.width, defaultSourceRec.height }; // if piece is higher than 4, it is black (need to shift down 1 and adjust the x)
+            int spriteColumn = piece % 6;
+            int spriteRow = piece / 6;
+            Rectangle spriteSourceRec = { defaultSourceRec.width * spriteColumn, defaultSourceRec.height * spriteRow, defaultSourceRec.width, defaultSourceRec.height };
 
-            DrawTexturePro(spriteSheet, defaultSourceRec, destRec, {0, 0}, 0.0f, WHITE);
+            DrawTexturePro(spriteSheet, spriteSourceRec, destRec, {0, 0}, 0.0f, WHITE);
 
             bitboard &= bitboard - 1; // remove the processed bit
         }
@@ -60,6 +62,7 @@ void Renderer::Window() {
     );
 
     spriteSheet = LoadTexture("assets/3840px-Chess_Pieces_Sprite.svg.png");
+    SetTextureFilter(spriteSheet, TEXTURE_FILTER_BILINEAR);
 
     SetTargetFPS(60);
 
@@ -67,7 +70,7 @@ void Renderer::Window() {
 
         BeginDrawing();
 
-        ClearBackground({35, 35, 35, 255});
+        ClearBackground({ 35, 35, 35, 255 });
 
         DrawBoard();
         DrawPieces();
